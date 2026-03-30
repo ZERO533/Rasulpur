@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Teacher Profile | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Teacher Profile</span>
+        <h1>Update your profile information.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container form-shell">
+        <form method="post" enctype="multipart/form-data" class="site-form">
+            {% csrf_token %}
+            {% if teacher.photo %}
+                <img src="{{ teacher.photo.url }}" alt="{{ teacher.user.get_full_name|default:teacher.user.username }}" class="teacher-photo teacher-photo-small">
+            {% endif %}
+            {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

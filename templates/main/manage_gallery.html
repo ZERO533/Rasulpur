@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Manage Gallery | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Gallery</span>
+        <h1>Upload and publish gallery photos from the website.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div class="site-form">
+            <h2>Add Gallery Photo</h2>
+            <form method="post" enctype="multipart/form-data" class="site-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    <div class="form-row">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Upload Photo</button>
+            </form>
+        </div>
+        <div class="info-card">
+            <h2>Current Gallery</h2>
+            {% for item in gallery_items %}
+                <div class="dash-block">
+                    <img class="gallery-thumb-image" src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.category }}</p>
+                    <p>{{ item.is_published|yesno:"Published,Hidden" }}</p>
+                    <div class="teacher-actions">
+                        <a class="btn btn-secondary" href="{% url 'edit_gallery_item' item.id %}">Edit Photo</a>
+                        <form method="post" action="{% url 'delete_gallery_item' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No gallery photos uploaded yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if editing_item %}
+<section class="section section-alt">
+    <div class="container form-shell">
+        <h2>Edit {{ editing_item.title }}</h2>
+        <form method="post" enctype="multipart/form-data" class="site-form">
+            {% csrf_token %}
+            {{ edit_form.non_field_errors }}
+            {% for field in edit_form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Update Photo</button>
+        </form>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

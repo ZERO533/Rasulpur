@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Home | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="hero">
+    {% if site_content and site_content.home_hero_image %}
+        <div class="container">
+            <div class="hero-banner">
+                <img src="{{ site_content.home_hero_image.url }}" alt="Career-ready computer education" class="hero-image">
+                <div class="hero-overlay">
+                    <span class="eyebrow">Career-ready computer education</span>
+                    <h1>Tuition management and admissions on one modern platform.</h1>
+                    <p>Run your institute website, track students, manage courses, record fees, and keep learning materials organized from a single Django system.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="{% url 'admission' %}">Apply Now</a>
+                        <a class="btn btn-secondary" href="{% url 'course_list' %}">Explore Courses</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="container hero-grid">
+            <div>
+                <span class="eyebrow">Career-ready computer education</span>
+                <h1>Tuition management and admissions on one modern platform.</h1>
+                <p>Run your institute website, track students, manage courses, record fees, and keep learning materials organized from a single Django system.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="{% url 'admission' %}">Apply Now</a>
+                    <a class="btn btn-secondary" href="{% url 'course_list' %}">Explore Courses</a>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="stat-grid">
+                    <div><strong>{{ stats.courses }}</strong><span>Courses</span></div>
+                    <div><strong>{{ stats.students }}</strong><span>Students</span></div>
+                    <div><strong>{{ stats.success_rate }}%</strong><span>Success Rate</span></div>
+                    <div><strong>{{ stats.materials }}</strong><span>Study Files</span></div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Highlights</span>
+            <h2>Why students choose us</h2>
+        </div>
+        <div class="card-grid three">
+            <article class="info-card">
+                <h3>Structured Courses</h3>
+                <p>Beginner to advanced tracks in computing, programming, web development, and accounting tools.</p>
+            </article>
+            <article class="info-card">
+                <h3>Morning & Evening Batches</h3>
+                <p>Flexible class schedules help students and working learners choose a suitable time slot.</p>
+            </article>
+            <article class="info-card">
+                <h3>Digital Student Portal</h3>
+                <p>Students can view schedules, fee records, attendance, and downloadable notes after login.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Featured Courses</span>
+            <h2>Popular programs</h2>
+        </div>
+        <div class="card-grid">
+            {% for course in courses %}
+                <article class="course-card">
+                    <span class="pill">{{ course.level }}</span>
+                    <h3>{{ course.name }}</h3>
+                    <p>{{ course.description }}</p>
+                    <ul class="meta-list">
+                        <li>Duration: {{ course.duration }}</li>
+                        <li>Fees: Rs. {{ course.fees }}</li>
+                        <li>Batch: {{ course.batch }}</li>
+                    </ul>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div>
+            <div class="section-head">
+                <span class="eyebrow">Announcements</span>
+                <h2>Latest updates</h2>
+            </div>
+            <div class="stack">
+                {% for announcement in announcements %}
+                    <article class="info-card">
+                        <h3>{{ announcement.title }}</h3>
+                        <p>{{ announcement.body }}</p>
+                    </article>
+                {% empty %}
+                    <p>No announcements available.</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div>
+            <div class="section-head">
+                <span class="eyebrow">Testimonials</span>
+                <h2>Student success stories</h2>
+            </div>
+            <div class="stack">
+                {% for item in testimonials %}
+                    <article class="quote-card">
+                        {% if item.photo %}
+                            <img src="{{ item.photo.url }}" alt="{{ item.student_name }}" class="testimonial-photo">
+                        {% endif %}
+                        <p>"{{ item.quote }}"</p>
+                        <strong>{{ item.student_name }}</strong>
+                        <span>{{ item.course_name }}{% if item.result %} • {{ item.result }}{% endif %}</span>
+                    </article>
+                {% empty %}
+                    <p>Testimonials will appear here after publishing.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

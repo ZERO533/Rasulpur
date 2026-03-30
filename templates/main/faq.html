@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}FAQ | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">FAQ</span>
+        <h1>Common questions about classes, admissions, and materials.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container stack">
+        {% for question, answer in faqs %}
+            <article class="info-card faq-item">
+                <button type="button" class="faq-question">{{ question }}</button>
+                <div class="faq-answer">{{ answer }}</div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

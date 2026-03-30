@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">About Us</span>
+        <h1>Training students with practical, career-focused education.</h1>
+        <p>Rasulpur Institute combines classroom teaching, digital management, and measurable progress tracking for every learner.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div class="info-card">
+            <h2>History</h2>
+            <p>The institute was created to bring affordable computer education and guided tuition support to local students and job seekers.</p>
+            {% if site_content and site_content.history_image or site_content.history_image_two or site_content.history_image_three %}
+                <div class="history-gallery">
+                    {% if site_content.history_image %}
+                        <img src="{{ site_content.history_image.url }}" alt="Institute history photo 1" class="section-image">
+                    {% endif %}
+                    {% if site_content.history_image_two %}
+                        <img src="{{ site_content.history_image_two.url }}" alt="Institute history photo 2" class="section-image">
+                    {% endif %}
+                    {% if site_content.history_image_three %}
+                        <img src="{{ site_content.history_image_three.url }}" alt="Institute history photo 3" class="section-image">
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+        <div class="info-card">
+            <h2>Mission & Vision</h2>
+            <p>Our mission is to make technology education practical and accessible. Our vision is to create confident learners who can study, work, and build independently.</p>
+        </div>
+    </div>
+</section>
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Teachers</span>
+            <h2>Meet the faculty</h2>
+        </div>
+        <div class="card-grid three">
+            {% for teacher in teachers %}
+                <article class="info-card teacher-card">
+                    {% if teacher.photo %}
+                        <img src="{{ teacher.photo.url }}" alt="{{ teacher.user.get_full_name|default:teacher.user.username }}" class="teacher-photo">
+                    {% endif %}
+                    <h3>{{ teacher.user.get_full_name|default:teacher.user.username }}</h3>
+                    <p>{{ teacher.specialization }}</p>
+                    <span>{{ teacher.user.email }}</span>
+                    {% if teacher.bio %}
+                        <p>{{ teacher.bio }}</p>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>No teachers published yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

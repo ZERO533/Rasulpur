@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Upload Material | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Upload PDF</span>
+        <h1>Upload study materials for your assigned batches.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container form-shell">
+        <form method="post" enctype="multipart/form-data" class="site-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Upload Material</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

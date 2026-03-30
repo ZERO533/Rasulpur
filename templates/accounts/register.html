@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Register | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Student Registration</span>
+        <h1>Create your student account.</h1>
+        <p>Admins can review website accounts from the Registered Users page in the staff section.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container form-shell">
+        <form method="post" class="site-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

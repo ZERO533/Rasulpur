@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Teachers | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Teachers</span>
+        <h1>Meet the instructors leading our batches and practical training.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container card-grid three">
+        {% for teacher in teachers %}
+            <article class="info-card teacher-card">
+                {% if teacher.photo %}
+                    <img src="{{ teacher.photo.url }}" alt="{{ teacher.user.get_full_name|default:teacher.user.username }}" class="teacher-photo">
+                {% endif %}
+                <h3>{{ teacher.user.get_full_name|default:teacher.user.username }}</h3>
+                <p>{{ teacher.specialization }}</p>
+                <p>{{ teacher.user.email }}</p>
+                {% if teacher.phone %}<p>{{ teacher.phone }}</p>{% endif %}
+                {% if teacher.bio %}<p>{{ teacher.bio }}</p>{% endif %}
+            </article>
+        {% empty %}
+            <p>No teachers are published yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Registered Users | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Registered Users</span>
+        <h1>See who has created an account on the website.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container stack">
+        <form method="get" class="search-form">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search by username, name, or email">
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+        {% for row in user_rows %}
+            <article class="info-card">
+                <h3>{{ row.user.get_full_name|default:row.user.username }}</h3>
+                <p><strong>Username:</strong> {{ row.user.username }}</p>
+                <p><strong>Email:</strong> {{ row.user.email|default:"No email" }}</p>
+                <p><strong>Role:</strong> {{ row.role }}</p>
+                <p><strong>Joined:</strong> {{ row.user.date_joined }}</p>
+                <p><strong>Status:</strong> {{ row.user.is_active|yesno:"Active,Inactive" }}</p>
+            </article>
+        {% empty %}
+            <p>No registered users yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

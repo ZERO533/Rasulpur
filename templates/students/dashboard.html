@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Student Dashboard</span>
+        <h1>Welcome, {{ request.user.first_name|default:request.user.username }}.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container dashboard-grid">
+        <article class="info-card"><h3>Batch</h3><strong class="metric">{% if profile.assigned_batch %}{{ profile.assigned_batch.name }}{% else %}{{ profile.batch }}{% endif %}</strong></article>
+        <article class="info-card"><h3>Fee Status</h3><strong class="metric">{{ profile.fees_status }}</strong></article>
+        <article class="info-card"><h3>Approval</h3><strong class="metric">{% if profile.approved %}Approved{% else %}Pending{% endif %}</strong></article>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container two-col">
+        <div class="info-card">
+            <h2>Personal Information</h2>
+            <p><strong>Name:</strong> {{ request.user.get_full_name|default:request.user.username }}</p>
+            <p><strong>Email:</strong> {{ request.user.email }}</p>
+            <p><strong>Phone:</strong> {{ profile.phone }}</p>
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <h2>Enrolled Courses</h2>
+            {% if profile.assigned_batch %}
+                <p><strong>Assigned Batch:</strong> {{ profile.assigned_batch.name }} - {{ profile.assigned_batch.session }}</p>
+                <p><strong>Teacher:</strong>
+                    {% if profile.assigned_batch.teacher %}
+                        {{ profile.assigned_batch.teacher.user.get_full_name|default:profile.assigned_batch.teacher.user.username }}
+                    {% else %}
+                        Not assigned
+                    {% endif %}
+                </p>
+            {% endif %}
+            {% for course in enrolled_courses %}
+                <div class="dash-block">
+                    <h3>{{ course.name }}</h3>
+                    <p>{{ course.duration }} - Rs. {{ course.fees }} - {{ course.level }}</p>
+                    <h4>Schedule</h4>
+                    {% for schedule in course.schedules.all %}
+                        <p>{{ schedule.day }}: {{ schedule.start_time }} - {{ schedule.end_time }}</p>
+                    {% empty %}
+                        <p>No schedule available.</p>
+                    {% endfor %}
+                    <h4>Notes & Materials</h4>
+                    {% for material in course.materials.all %}
+                        <p><a href="{{ material.file.url }}">{{ material.title }}</a></p>
+                    {% empty %}
+                        <p>No materials uploaded yet.</p>
+                    {% endfor %}
+                </div>
+            {% empty %}
+                <p>You are not enrolled in any course yet.</p>
+            {% endfor %}
+        </div>
+        <div class="stack">
+            <article class="info-card">
+                <h2>Results</h2>
+                {% for result in results %}
+                    <p>{{ result.exam_name }} - {{ result.subject }} - {{ result.marks_obtained }}/{{ result.total_marks }}{% if result.grade %} - Grade {{ result.grade }}{% endif %}</p>
+                {% empty %}
+                    <p>No published results yet.</p>
+                {% endfor %}
+            </article>
+            <article class="info-card">
+                <h2>Batch Timetable</h2>
+                {% for item in batch_schedule %}
+                    <p>{{ item.day }}: {{ item.title }} - {{ item.start_time }} to {{ item.end_time }}{% if item.room %} - Room {{ item.room }}{% endif %}</p>
+                {% empty %}
+                    <p>No batch timetable assigned yet.</p>
+                {% endfor %}
+            </article>
+            <article class="info-card">
+                <h2>Batch Materials</h2>
+                {% for item in batch_materials %}
+                    <p><a href="{{ item.file.url }}">{{ item.title }}</a></p>
+                {% empty %}
+                    <p>No batch materials uploaded yet.</p>
+                {% endfor %}
+            </article>
+            <article class="info-card">
+                <h2>Attendance</h2>
+                {% for record in attendance_records %}
+                    <p>{{ record.date }}: {{ record.status }}</p>
+                {% empty %}
+                    <p>No attendance records yet.</p>
+                {% endfor %}
+            </article>
+            <article class="info-card">
+                <h2>Fee Status</h2>
+                {% for fee in fee_records %}
+                    <p>Rs. {{ fee.amount }} - {{ fee.status }} - Due {{ fee.due_date }}</p>
+                    {% if fee.paid_on %}<p>Paid On: {{ fee.paid_on }}</p>{% endif %}
+                    {% if fee.receipt_number %}<p>Receipt No: {{ fee.receipt_number }}</p>{% endif %}
+                    {% if fee.receipt_file %}<p><a href="{{ fee.receipt_file.url }}">View Receipt</a></p>{% endif %}
+                {% empty %}
+                    <p>No fee entries available.</p>
+                {% endfor %}
+            </article>
+            <article class="info-card">
+                <h2>Exam, Vacation, and Notices</h2>
+                {% for announcement in announcements %}
+                    <p><strong>{{ announcement.title }}</strong> - {{ announcement.get_category_display }}<br>{{ announcement.body }}</p>
+                {% empty %}
+                    <p>No announcements available.</p>
+                {% endfor %}
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

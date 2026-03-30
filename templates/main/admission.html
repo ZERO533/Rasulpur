@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admission | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Admission</span>
+        <h1>Apply online as a student for your preferred course.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container form-shell">
+        <form method="post" enctype="multipart/form-data" class="site-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Apply Now</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

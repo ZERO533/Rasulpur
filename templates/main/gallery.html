@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Gallery | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Gallery</span>
+        <h1>Snapshots from classrooms, activities, and student milestones.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container card-grid three">
+        {% for item in gallery_items %}
+            <article class="gallery-card">
+                <img class="gallery-thumb-image" src="{{ item.image.url }}" alt="{{ item.title }}">
+                <h3>{{ item.title }}</h3>
+                <span>{{ item.category }}</span>
+            </article>
+        {% empty %}
+            <p>No gallery photos have been published yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Testimonials | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Testimonials</span>
+        <h1>Feedback from our students.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container stack">
+        <div class="card-grid three">
+            {% for item in testimonials %}
+                <article class="quote-card">
+                    {% if item.photo %}
+                        <img src="{{ item.photo.url }}" alt="{{ item.student_name }}" class="testimonial-photo">
+                    {% endif %}
+                    <p>"{{ item.quote }}"</p>
+                    <strong>{{ item.student_name }}</strong>
+                    <span>{{ item.course_name }}{% if item.result %} | {{ item.result }}{% endif %}</span>
+                </article>
+            {% empty %}
+                <p>No testimonials have been published yet.</p>
+            {% endfor %}
+        </div>
+
+        {% if request.user.is_authenticated and request.user.student_profile %}
+            <article class="site-form">
+                <h2>Share Your Testimonial</h2>
+                {% if existing_submission %}
+                    <p>
+                        You have already submitted a testimonial with
+                        {{ existing_submission.email|default:"your account" }}.
+                    </p>
+                    <p>
+                        Current status:
+                        {% if existing_submission.is_approved %}Approved{% else %}Pending admin review{% endif %}.
+                    </p>
+                {% else %}
+                    <form method="post" enctype="multipart/form-data" class="site-form">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+                        {% for field in form %}
+                            <div class="form-row">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {{ field.errors }}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-primary">Submit Testimonial</button>
+                    </form>
+                {% endif %}
+            </article>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

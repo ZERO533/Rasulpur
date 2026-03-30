@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Manage Teachers | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Teacher Management</span>
+        <h1>Create and manage teacher accounts.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div class="site-form">
+            <h2>Add Teacher</h2>
+            <form method="post" enctype="multipart/form-data" class="site-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    <div class="form-row">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Create Teacher</button>
+            </form>
+        </div>
+        <div class="info-card">
+            <h2>Teacher Directory</h2>
+            <form method="get" class="search-form">
+                <input type="search" name="q" value="{{ query }}" placeholder="Search by name, email, phone, or specialization">
+                <button type="submit" class="btn btn-secondary">Search</button>
+            </form>
+            {% for teacher in teachers %}
+                <div class="dash-block">
+                    {% if teacher.photo %}
+                        <img src="{{ teacher.photo.url }}" alt="{{ teacher.user.get_full_name|default:teacher.user.username }}" class="teacher-photo teacher-photo-small">
+                    {% endif %}
+                    <h3>{{ teacher.user.get_full_name|default:teacher.user.username }}</h3>
+                    <p>{{ teacher.specialization }}</p>
+                    <p>{{ teacher.user.email }}</p>
+                    {% if teacher.phone %}<p>{{ teacher.phone }}</p>{% endif %}
+                    <div class="teacher-actions">
+                        <a class="btn btn-secondary" href="{% url 'edit_teacher' teacher.id %}">Edit Teacher</a>
+                        <form method="post" action="{% url 'delete_teacher' teacher.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No teachers added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if editing_teacher %}
+<section class="section section-alt">
+    <div class="container form-shell">
+        <h2>Edit {{ editing_teacher.user.get_full_name|default:editing_teacher.user.username }}</h2>
+        <form method="post" enctype="multipart/form-data" class="site-form">
+            {% csrf_token %}
+            {{ edit_form.non_field_errors }}
+            {% for field in edit_form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Update Teacher</button>
+        </form>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn for Rasulpur Institute Django project
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/rasulpur
+EnvironmentFile=/var/www/rasulpur/.env
+ExecStart=/var/www/rasulpur/.venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 tuition_project.wsgi:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

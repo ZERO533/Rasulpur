@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Courses | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Courses</span>
+        <h1>Programs designed for beginners and advanced learners.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card-grid">
+            {% for course in courses %}
+                <article class="course-card">
+                    <span class="pill">{{ course.level }}</span>
+                    <h2>{{ course.name }}</h2>
+                    <p>{{ course.description }}</p>
+                    <ul class="meta-list">
+                        <li>Duration: {{ course.duration }}</li>
+                        <li>Fees: Rs. {{ course.fees }}</li>
+                        <li>Batch: {{ course.batch }}</li>
+                    </ul>
+                    <h3>Available Batches</h3>
+                    {% for batch in course.batches.all %}
+                        <p>
+                            {{ batch.name }} - {{ batch.session }}
+                            {% if batch.teacher %}- {{ batch.teacher.user.get_full_name|default:batch.teacher.user.username }}{% endif %}
+                            {% if batch.room %}- Room {{ batch.room }}{% endif %}
+                        </p>
+                    {% empty %}
+                        <p>No batches assigned yet.</p>
+                    {% endfor %}
+                </article>
+            {% empty %}
+                <p>No courses available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

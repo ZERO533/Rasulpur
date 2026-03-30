@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Manage Admissions | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Admissions</span>
+        <h1>Review new applications without opening Django admin.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container stack">
+        <form method="get" class="search-form">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search by applicant, course, email, phone, or status">
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+        {% for application in applications %}
+            <article class="info-card">
+                <h3>{{ application.name }}</h3>
+                <p><strong>Course:</strong> {{ application.course|default:"Not selected" }}</p>
+                <p><strong>Phone:</strong> {{ application.phone }}</p>
+                <p><strong>Email:</strong> {{ application.email }}</p>
+                {% if application.message %}<p><strong>Message:</strong> {{ application.message }}</p>{% endif %}
+                {% if application.resume %}
+                    <p><strong>Resume:</strong> <a href="{{ application.resume.url }}" target="_blank">View PDF</a></p>
+                {% endif %}
+                <p><strong>Applied:</strong> {{ application.created_at }}</p>
+                <form method="post" class="inline-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="application_id" value="{{ application.id }}">
+                    <label for="status-{{ application.id }}">Status</label>
+                    <select id="status-{{ application.id }}" name="status">
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}"{% if application.status == value %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </form>
+                <form method="post" action="{% url 'delete_application' application.id %}" class="inline-form danger-row">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Remove Application</button>
+                </form>
+            </article>
+        {% empty %}
+            <p>No admission applications yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

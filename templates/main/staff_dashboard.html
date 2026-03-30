@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Staff Dashboard | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Staff Dashboard</span>
+        <h1>Quick operational overview for the institute.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container dashboard-grid">
+        <article class="info-card"><h3>Total Students</h3><strong class="metric">{{ students_count }}</strong></article>
+        <article class="info-card"><h3>Total Teachers</h3><strong class="metric">{{ teachers_count }}</strong></article>
+        <article class="info-card"><h3>Total Courses</h3><strong class="metric">{{ courses_count }}</strong></article>
+        <article class="info-card"><h3>Total Batches</h3><strong class="metric">{{ batches_count }}</strong></article>
+        <article class="info-card"><h3>Pending Admissions</h3><strong class="metric">{{ pending_admissions }}</strong></article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container card-grid three">
+        <article class="info-card">
+            <h3>Applications</h3>
+            <p>Review new student applications and update their status.</p>
+            <a class="btn btn-primary" href="{% url 'manage_admissions' %}">Manage Admissions</a>
+        </article>
+        <article class="info-card">
+            <h3>Registered Users</h3>
+            <p>Track who created a website account and which role they have.</p>
+            <a class="btn btn-primary" href="{% url 'registered_users' %}">View Users</a>
+        </article>
+        <article class="info-card">
+            <h3>Gallery Photos</h3>
+            <p>Upload website gallery images from the staff area.</p>
+            <a class="btn btn-primary" href="{% url 'manage_gallery' %}">Manage Gallery</a>
+        </article>
+        <article class="info-card">
+            <h3>Students</h3>
+            <p>Create student accounts and keep records organized.</p>
+            <a class="btn btn-primary" href="{% url 'manage_students' %}">Manage Students</a>
+        </article>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container two-col">
+        <div class="info-card">
+            <h2>Attendance Summary</h2>
+            {% for row in attendance_summary %}
+                <p>{{ row.status }}: {{ row.total }}</p>
+            {% empty %}
+                <p>No attendance records yet.</p>
+            {% endfor %}
+        </div>
+        <div class="info-card">
+            <h2>Fee Summary</h2>
+            {% for row in fee_summary %}
+                <p>{{ row.status }}: {{ row.total }}</p>
+            {% empty %}
+                <p>No fee records yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

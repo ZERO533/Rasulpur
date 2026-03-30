@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Manage Students | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Student Management</span>
+        <h1>Create and review student accounts.</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-col">
+        <div class="site-form">
+            <h2>Add Student</h2>
+            <form method="post" class="site-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-row">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Create Student</button>
+            </form>
+        </div>
+        <div class="info-card">
+            <h2>Student Directory</h2>
+            <form method="get" class="search-form">
+                <input type="search" name="q" value="{{ query }}" placeholder="Search by name, email, phone, or batch">
+                <button type="submit" class="btn btn-secondary">Search</button>
+            </form>
+            {% for student in students %}
+                <div class="dash-block">
+                    <h3>{{ student.user.get_full_name|default:student.user.username }}</h3>
+                    <p>{{ student.user.email }}</p>
+                    <p>{{ student.phone }}</p>
+                    <p>{% if student.assigned_batch %}{{ student.assigned_batch.name }}{% else %}{{ student.batch }}{% endif %}</p>
+                </div>
+            {% empty %}
+                <p>No students added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

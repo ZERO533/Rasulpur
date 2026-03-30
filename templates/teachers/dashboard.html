@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard | Rasulpur Institute{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Teacher Dashboard</span>
+        <h1>Welcome, {{ teacher.user.first_name|default:teacher.user.username }}.</h1>
+        <p>{{ teacher.specialization }}</p>
+        <p><a href="{% url 'teacher_profile' %}">Update Profile</a> | <a href="{% url 'teacher_upload_material' %}">Upload PDF</a></p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container dashboard-grid">
+        <article class="info-card"><h3>Courses</h3><strong class="metric">{{ courses_count }}</strong></article>
+        <article class="info-card"><h3>Batches</h3><strong class="metric">{{ batches_count }}</strong></article>
+        <article class="info-card"><h3>Students</h3><strong class="metric">{{ students_count }}</strong></article>
+        <article class="info-card"><h3>Attendance Records</h3><strong class="metric">{{ attendance_count }}</strong></article>
+        <article class="info-card"><h3>Pending Fees</h3><strong class="metric">{{ pending_fees }}</strong></article>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container two-col">
+        <div class="info-card">
+            <h2>Assigned Batches</h2>
+            {% for batch in batches %}
+                <div class="dash-block">
+                    <h3>{{ batch.name }}</h3>
+                    <p>{{ batch.course.name }} - {{ batch.session }}{% if batch.room %} - Room {{ batch.room }}{% endif %}</p>
+                    {% for schedule in batch.schedules.all %}
+                        <p>{{ schedule.day }}: {{ schedule.start_time }} - {{ schedule.end_time }}</p>
+                    {% empty %}
+                        <p>No timetable set yet.</p>
+                    {% endfor %}
+                </div>
+            {% empty %}
+                <p>No batches assigned yet.</p>
+            {% endfor %}
+        </div>
+        <div class="stack">
+            <article class="info-card">
+            <h2>Recent Students</h2>
+            {% for student in recent_students %}
+                <p>{{ student.user.get_full_name|default:student.user.username }} - {{ student.assigned_batch.name }} - {{ student.fees_status }}</p>
+            {% empty %}
+                <p>No students enrolled yet.</p>
+            {% endfor %}
+            </article>
+            <article class="info-card">
+                <h2>Study Materials</h2>
+                <p>Total uploaded files: {{ materials_count }}</p>
+            </article>
+            <article class="info-card">
+                <h2>Announcements</h2>
+                {% for announcement in announcements %}
+                    <p><strong>{{ announcement.title }}</strong><br>{{ announcement.body }}</p>
+                {% empty %}
+                    <p>No announcements available.</p>
+                {% endfor %}
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}
